@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Painel de convidados · ASSERJ</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2A55;--line:#3A5A88;--gold:#D9B65C;--ink:#10213A;--mut:#4A5B74;--mut2:#5A6A82;--bd:#E3E8F0;--bg:#F4F6FA;--soft:#EEF2F8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Montserrat,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit}
+.hd{background:var(--navy);color:#fff}
+.in{max-width:1280px;margin:0 auto;padding:0 24px}
+.hd .in{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;padding-bottom:16px}
+.hd img{height:46px;display:block}
+.brand{display:flex;align-items:center;gap:18px}
+.brand i{width:1px;height:26px;background:var(--line)}
+.brand span{font-size:14px;color:#D5DEEC}
+.ghost{background:transparent;border:1px solid var(--line);color:#fff;border-radius:10px;padding:9px 14px;font-weight:600;cursor:pointer;min-height:40px}
+main .in{padding-top:26px;padding-bottom:48px;display:flex;flex-direction:column;gap:22px}
+h1{margin:0;font-size:clamp(22px,3vw,30px);line-height:1.15;font-weight:800}
+.ev{color:var(--mut);margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.st{background:#fff;border:1px solid var(--bd);border-radius:16px;padding:16px 18px}
+.st .k{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.st .k i{width:10px;height:10px;border-radius:50%}
+.st .v{font-size:34px;font-weight:800;color:var(--navy);line-height:1.1;margin-top:6px}
+.st .s{font-size:12px;color:var(--mut2)}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex;margin-top:4px}
+.bar b{display:block;height:100%}
+.box{background:#fff;border:1px solid var(--bd);border-radius:16px}
+.tb{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--bd)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid #CBD4E1;background:#fff;color:#2B3B55;border-radius:99px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;min-height:38px}
+.chip[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.search{border:1px solid #CBD4E1;border-radius:10px;padding:9px 12px;font-size:14px;width:220px;min-height:40px}
+.b2{border:1px solid #CBD4E1;background:#fff;color:var(--navy);border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;white-space:nowrap}
+.b2:hover,.chip:hover{background:var(--soft)}.chip[aria-pressed=true]:hover{background:var(--navy)}
+.b1{border:0;background:var(--gold);color:var(--navy);border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;min-height:40px;white-space:nowrap}
+.b1:hover{background:#E3C371}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.9fr 1.7fr 1.05fr 1.05fr 1.2fr 2.1fr;gap:14px;align-items:center;padding:12px 16px}
+.th{background:#F8FAFC;font-size:11.5px;font-weight:700;color:var(--mut2);text-transform:uppercase;letter-spacing:.7px;border-radius:0}
+.tr{border-top:1px solid #EEF1F5}
+.tr:hover{background:#FAFBFD}
+.nm{font-weight:700}
+.sm{font-size:12px;color:var(--mut2)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
+.t-c{background:#E6F4EC;color:#1D6B45}.t-p{background:#FBF1DC;color:#7A5200}.t-r{background:#F9E5E3;color:#9A2B1F}
+.rest{font-size:12px;color:#5C4710;background:#FBF5E6;border-radius:8px;padding:3px 8px;margin-top:5px;display:inline-block}
+.acts{display:flex;gap:6px;justify-content:flex-end;flex-wrap:nowrap}
+.wa{border:0;border-radius:8px;padding:8px 11px;font-size:12.5px;font-weight:700;cursor:pointer;background:#E6F4EC;color:#1D6B45;min-height:36px;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.wa.go{background:var(--navy);color:#fff}
+.ib{width:36px;height:36px;border-radius:8px;border:1px solid #D3DBE7;background:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.ib:hover{background:var(--soft)}
+.empty{padding:40px 16px;text-align:center;color:var(--mut2)}
+.foot{font-size:12px;color:var(--mut2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.login{max-width:400px;margin:10vh auto;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:28px}
+.login h1{font-size:22px;margin-bottom:6px}
+.login p{color:var(--mut);margin:0 0 18px}
+label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#2B3B55}
+.fi{width:100%;border:1px solid #CBD4E1;border-radius:10px;padding:11px 12px;font-size:15px;min-height:44px;background:#fff;color:var(--ink)}
+.err{background:#F9E5E3;color:#9A2B1F;border-radius:10px;padding:10px 12px;font-size:13px;margin-top:12px}
+.modal{position:fixed;inset:0;background:rgba(5,18,38,.6);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}
+.sheet{background:#fff;border-radius:18px;padding:24px;width:100%;max-width:560px;max-height:92vh;overflow:auto}
+.sheet h2{margin:0 0 16px;font-size:19px}
+.f2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f2 .full{grid-column:1/-1}
+.mf{display:flex;justify-content:space-between;gap:8px;margin-top:20px;flex-wrap:wrap}
+.danger{border:1px solid #E7B8B2;background:#fff;color:#9A2B1F;border-radius:10px;padding:9px 13px;font-weight:600;cursor:pointer;min-height:40px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:12px;font-size:13.5px;font-weight:600;z-index:20;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+[hidden]{display:none!important}
+@media(max-width:1080px){.stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:860px){
+  .th{display:none}
+  .grid{grid-template-columns:1fr 1fr;gap:8px 12px;padding:14px 16px}
+  .c-nm{grid-column:1/-1}.c-acts{grid-column:1/-1}.acts{justify-content:flex-start}
+  .search{width:100%}.tools{width:100%}
+}
+@media(max-width:560px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.f2{grid-template-columns:1fr}.in{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hd"><div class="in">
+  <div class="brand"><img src="logo.svg" alt="ASSERJ | ALAS"><i></i><span>Gestão de convidados</span></div>
+  <button class="ghost" id="sair" type="button" hidden>Sair</button>
+</div></header>
+
+<section id="v-login" class="in" hidden>
+  <form class="login" id="f-login">
+    <h1>Acesso da equipe</h1>
+    <p>Painel de convites de eventos da ASSERJ.</p>
+    <label for="senha">Senha de acesso</label>
+    <input class="fi" id="senha" type="password" autocomplete="current-password" required>
+    <div class="err" id="l-err" hidden>Senha incorreta.</div>
+    <button class="b1" type="submit" style="width:100%;margin-top:16px;min-height:46px;font-size:15px">Entrar</button>
+  </form>
+</section>
+
+<main id="v-app" hidden><div class="in">
+  <div>
+    <h1 id="ev-t"></h1>
+    <div class="ev" id="ev-d"></div>
+  </div>
+  <div class="stats" id="stats"></div>
+  <div class="box">
+    <div class="tb">
+      <div class="chips" id="chips" role="group" aria-label="Filtrar"></div>
+      <div class="tools">
+        <label for="q" style="position:absolute;left:-9999px">Buscar</label>
+        <input class="search" id="q" type="search" placeholder="Buscar nome ou empresa">
+        <button class="b2" type="button" id="b-lem">Lembrete aos pendentes</button>
+        <button class="b2" type="button" id="b-csv">Exportar planilha</button>
+        <button class="b1" type="button" id="b-add">+ Convidado</button>
+      </div>
+    </div>
+    <div class="grid th"><div>Convidado</div><div>Empresa</div><div>Telefone</div><div>Resposta</div><div>Convite</div><div style="text-align:right">Ações</div></div>
+    <div id="rows"></div>
+  </div>
+  <div class="foot"><span id="upd"></span><span>Atualiza sozinho a cada 30 segundos</span></div>
+</div></main>
+
+<div class="modal" id="m-ed" hidden role="dialog" aria-modal="true" aria-labelledby="m-t">
+  <form class="sheet" id="f-ed">
+    <h2 id="m-t">Convidado</h2>
+    <div class="f2">
+      <div class="full"><label for="e-nome">Nome do convidado *</label><input class="fi" id="e-nome" required></div>
+      <div><label for="e-cargo">Cargo</label><input class="fi" id="e-cargo"></div>
+      <div><label for="e-tel">Telefone (WhatsApp)</label><input class="fi" id="e-tel" inputmode="tel" placeholder="(21) 99999-9999"></div>
+      <div><label for="e-emp">Empresa (nome fantasia)</label><input class="fi" id="e-emp"></div>
+      <div><label for="e-cnpj">CNPJ</label><input class="fi" id="e-cnpj"></div>
+      <div class="full"><label for="e-raz">Razão social</label><input class="fi" id="e-raz"></div>
+      <div><label for="e-st">Resposta</label><select class="fi" id="e-st"><option value="pendente">Pendente</option><option value="confirmado">Confirmado</option><option value="recusado">Não poderá ir</option></select></div>
+      <div><label for="e-rest">Restrição alimentar</label><input class="fi" id="e-rest"></div>
+    </div>
+    <div class="err" id="e-err" hidden></div>
+    <div class="mf">
+      <button class="danger" type="button" id="e-del">Remover convidado</button>
+      <div style="display:flex;gap:8px;margin-left:auto"><button class="b2" type="button" id="e-cancel">Cancelar</button><button class="b1" type="submit">Salvar</button></div>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="m-lem" hidden role="dialog" aria-modal="true" aria-labelledby="ml-t">
+  <div class="sheet">
+    <h2 id="ml-t">Lembrete aos pendentes</h2>
+    <p class="sm" style="font-size:13px;margin:-6px 0 14px">Toque em cada nome para abrir o WhatsApp com a mensagem pronta.</p>
+    <div id="lem-list" style="display:flex;flex-direction:column;gap:8px"></div>
+    <div class="mf"><span></span><button class="b2" type="button" id="ml-close">Fechar</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+{
+const SB='https://qepowcxyvuvjrkswqigd.supabase.co';
+const KEY='sb_publishable_gy1xUOgDAtSJGK3EB2OH9Q_THm-EaKs';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let K='';try{K=localStorage.getItem('rsvp_k')||'';}catch(_){}
+let L=[],EV={},filtro='todos',editId=null,timer=null;
+const base=location.href.split(/[?#]/)[0].replace(/painel\.html$/,'');
+const link=g=>base+'?c='+g.token;
+
+async function rpc(fn,args){
+  const r=await fetch(SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  const t=await r.text();
+  if(!r.ok){const e=new Error(t);e.status=r.status;try{e.msg=JSON.parse(t).message}catch(_){}throw e;}
+  return t?JSON.parse(t):null;
+}
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(t._t);t._t=setTimeout(()=>t.hidden=true,2600);}
+const dt=s=>{if(!s)return'';const d=new Date(s);return d.toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit',timeZone:'America/Sao_Paulo'})+' '+d.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit',timeZone:'America/Sao_Paulo'});};
+const prim=n=>(n||'').trim().split(/\s+/)[0];
+const fone=t=>{let d=String(t||'').replace(/\D/g,'');if(!d)return'';if(!d.startsWith('55')||d.length<=11)d='55'+d;return d;};
+
+const MSG={
+  convite:g=>`Olá, ${prim(g.nome)}! Tudo bem?\n\nA ASSERJ tem a honra de convidá-lo para o *${EV.titulo}*.\n\n📅 ${EV.dia}, às ${EV.hora}\n📍 ${EV.local_curto} (${EV.endereco_curto})\n\nO convite é pessoal e intransferível. Por gentileza, confirme sua presença até ${EV.prazo_curto} pelo link abaixo:\n${link(g)}`,
+  lembrete:g=>`Olá, ${prim(g.nome)}! Passando para lembrar do *${EV.titulo}*, na ${EV.dia_curto}, às ${EV.hora}, no ${EV.local_curto}.\n\nAinda não recebemos sua resposta. Pode confirmar pelo link até ${EV.prazo_curto}?\n${link(g)}`,
+  vespera:g=>`Olá, ${prim(g.nome)}! Lembrando que amanhã, ${EV.dia_curto}, às ${EV.hora}, acontece o *${EV.titulo}*.\n\n📍 ${EV.local_curto} (${EV.endereco_curto})\n\nNa chegada, basta se apresentar à recepção da área reservada. Até amanhã!`
+};
+const WA='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2.1-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>';
+const IC_LINK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B2A55" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>';
+const IC_ED='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0B2A55" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg>';
+
+function acao(g){
+  if(!g.convite_enviado_em)return{tipo:'convite',txt:'Enviar convite',cls:'wa go'};
+  if(g.status==='pendente')return{tipo:'lembrete',txt:'Lembrete',cls:'wa'};
+  if(g.status==='confirmado')return{tipo:'vespera',txt:'Aviso da véspera',cls:'wa'};
+  return{tipo:'convite',txt:'Reenviar convite',cls:'wa'};
+}
+function situacao(g){
+  if(!g.convite_enviado_em)return'<span class="sm">Não enviado</span>';
+  let s='<div>Enviado '+esc(dt(g.convite_enviado_em))+'</div>';
+  s+=g.aberto_em?'<div class="sm">Aberto '+esc(dt(g.aberto_em))+'</div>':'<div class="sm">Ainda não abriu</div>';
+  if(g.lembrete_enviado_em)s+='<div class="sm">Lembrete '+esc(dt(g.lembrete_enviado_em))+'</div>';
+  return s;
+}
+const TAG={confirmado:['t-c','Confirmado'],pendente:['t-p','Pendente'],recusado:['t-r','Não poderá ir']};
+
+function render(){
+  const n=L.length,c=L.filter(g=>g.status==='confirmado').length,r=L.filter(g=>g.status==='recusado').length,p=n-c-r;
+  const sem=L.filter(g=>!g.convite_enviado_em).length,ab=L.filter(g=>g.aberto_em).length;
+  const pc=x=>n?(x/n*100).toFixed(1):0;
+  $('stats').innerHTML=[
+    ['Convidados',n,(n-sem)+' convites enviados','#0B2A55'],
+    ['Confirmados',c,'<div class="bar"><b style="width:'+pc(c)+'%;background:#2E9E66"></b><b style="width:'+pc(r)+'%;background:#C2473A"></b></div>','#2E9E66'],
+    ['Pendentes',p,sem?sem+' ainda sem convite':'aguardando resposta','#D9A93A'],
+    ['Não poderão ir',r,'responderam que não','#C2473A'],
+    ['Abriram o convite',ab,'de '+(n-sem)+' enviados','#7A8BA6']
+  ].map(s=>'<div class="st"><div class="k"><i style="background:'+s[3]+'"></i>'+s[0]+'</div><div class="v">'+s[1]+'</div><div class="s">'+s[2]+'</div></div>').join('');
+  const F=[['todos','Todos',n],['pendente','Pendentes',p],['confirmado','Confirmados',c],['recusado','Não poderão ir',r],['sem','Sem convite',sem]];
+  $('chips').innerHTML=F.map(f=>'<button type="button" class="chip" data-f="'+f[0]+'" aria-pressed="'+(filtro===f[0])+'">'+f[1]+' · '+f[2]+'</button>').join('');
+  const q=$('q').value.trim().toLowerCase();
+  const vis=L.filter(g=>(filtro==='todos'||(filtro==='sem'?!g.convite_enviado_em:g.status===filtro))&&(!q||[g.nome,g.empresa,g.razao_social,g.cargo].join(' ').toLowerCase().includes(q)));
+  $('rows').innerHTML=vis.length?vis.map(g=>{
+    const a=acao(g),t=TAG[g.status];
+    return '<div class="grid tr">'+
+      '<div class="c-nm"><div class="nm">'+esc(g.nome)+'</div><div class="sm">'+esc(g.cargo)+'</div></div>'+
+      '<div><div>'+esc(g.empresa)+'</div><div class="sm">'+esc(g.razao_social)+(g.cnpj?' · '+esc(g.cnpj):'')+'</div></div>'+
+      '<div style="white-space:nowrap">'+(esc(g.telefone)||'<span class="sm">—</span>')+'</div>'+
+      '<div><span class="tag '+t[0]+'">'+t[1]+'</span>'+(g.respondido_por==='equipe'?'<div class="sm">registrado pela equipe</div>':'')+(g.restricao?'<div class="rest">'+esc(g.restricao)+'</div>':'')+'</div>'+
+      '<div>'+situacao(g)+'</div>'+
+      '<div class="c-acts"><div class="acts">'+
+        '<button type="button" class="'+a.cls+'" data-wa="'+g.id+'" data-t="'+a.tipo+'">'+WA+a.txt+'</button>'+
+        '<button type="button" class="ib" data-cp="'+g.id+'" aria-label="Copiar link do convite de '+esc(g.nome)+'" title="Copiar link do convite">'+IC_LINK+'</button>'+
+        '<button type="button" class="ib" data-ed="'+g.id+'" aria-label="Editar '+esc(g.nome)+'" title="Editar">'+IC_ED+'</button>'+
+      '</div></div></div>';
+  }).join(''):'<div class="empty">Nenhum convidado neste filtro.</div>';
+  $('upd').textContent='Atualizado às '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});
+}
+
+async function evento(){if(EV.titulo)return;EV=await rpc('rsvp_admin_evento',{p_key:K})||{};$('ev-t').textContent=EV.titulo||'';$('ev-d').textContent=[EV.data_painel,EV.hora,EV.local_curto+' – área reservada',EV.prazo_curto?'Confirmações até '+EV.prazo_curto:''].filter(Boolean).join(' · ');document.title='Painel · '+(EV.titulo||'ASSERJ');}
+async function carregar(silent){
+  try{await evento();L=await rpc('rsvp_admin_listar',{p_key:K})||[];render();return true;}
+  catch(e){if(e.status===401||e.status===403||/acesso negado/.test(e.msg||e.message)){sair();return false;} if(!silent)toast('Sem conexão com o servidor. Tentando de novo…');return true;}
+}
+function entrar(){ $('v-login').hidden=true;$('v-app').hidden=false;$('sair').hidden=false;clearInterval(timer);timer=setInterval(()=>{if(!document.hidden&&$('m-ed').hidden)carregar(true);},30000);}
+function sair(){K='';EV={};try{localStorage.removeItem('rsvp_k')}catch(_){}clearInterval(timer);$('v-app').hidden=true;$('sair').hidden=true;$('v-login').hidden=false;}
+$('sair').addEventListener('click',sair);
+$('f-login').addEventListener('submit',async e=>{
+  e.preventDefault();$('l-err').hidden=true;K=$('senha').value.trim();
+  try{await evento();L=await rpc('rsvp_admin_listar',{p_key:K})||[];try{localStorage.setItem('rsvp_k',K)}catch(_){}entrar();render();}
+  catch(err){$('l-err').textContent=(err.status===401||err.status===403||/acesso negado/.test(err.msg||''))?'Senha incorreta.':'Não foi possível conectar. Tente de novo.';$('l-err').hidden=false;}
+});
+
+async function enviar(g,tipo){
+  const tel=fone(g.telefone);
+  if(!tel){toast('Cadastre o telefone de '+prim(g.nome)+' primeiro.');return;}
+  if(!EV.titulo){toast('Carregando dados do evento… tente de novo.');return;}
+  window.open('https://wa.me/'+tel+'?text='+encodeURIComponent(MSG[tipo](g)),'_blank','noopener');
+  if(tipo==='convite'||tipo==='lembrete'){
+    try{await rpc('rsvp_admin_envio',{p_key:K,p_id:g.id,p_tipo:tipo});await carregar(true);}catch(_){toast('WhatsApp aberto, mas não consegui registrar o envio.');}
+  }
+}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.f){filtro=b.dataset.f;render();return;}
+  const id=+(b.dataset.wa||b.dataset.cp||b.dataset.ed||b.dataset.lem||0);if(!id)return;
+  const g=L.find(x=>x.id===id);if(!g)return;
+  if(b.dataset.wa)enviar(g,b.dataset.t);
+  else if(b.dataset.lem){await enviar(g,'lembrete');b.disabled=true;b.textContent='Enviado ✓ '+g.nome;}
+  else if(b.dataset.cp){try{await navigator.clipboard.writeText(link(g));toast('Link de '+prim(g.nome)+' copiado');}catch(_){prompt('Copie o link:',link(g));}}
+  else if(b.dataset.ed)abrir(g);
+});
+$('q').addEventListener('input',render);
+
+function abrir(g){
+  editId=g?g.id:null;$('m-t').textContent=g?'Editar convidado':'Novo convidado';$('e-del').hidden=!g;$('e-err').hidden=true;
+  const v=(id,k)=>$(id).value=g?(g[k]||''):'';
+  v('e-nome','nome');v('e-cargo','cargo');v('e-tel','telefone');v('e-emp','empresa');v('e-cnpj','cnpj');v('e-raz','razao_social');v('e-rest','restricao');
+  $('e-st').value=g?g.status:'pendente';$('m-ed').hidden=false;$('e-nome').focus();
+}
+const fechar=()=>{$('m-ed').hidden=true;};
+$('b-add').addEventListener('click',()=>abrir(null));
+$('e-cancel').addEventListener('click',fechar);
+$('f-ed').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const d={id:editId,nome:$('e-nome').value,cargo:$('e-cargo').value,telefone:$('e-tel').value,empresa:$('e-emp').value,cnpj:$('e-cnpj').value,razao_social:$('e-raz').value,status:$('e-st').value,restricao:$('e-rest').value};
+  try{await rpc('rsvp_admin_salvar',{p_key:K,p_dados:d});fechar();toast('Salvo');carregar(true);}
+  catch(err){$('e-err').textContent='Não foi possível salvar: '+(err.msg||'erro de conexão');$('e-err').hidden=false;}
+});
+$('e-del').addEventListener('click',async()=>{
+  const b=$('e-del');
+  if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Toque de novo para remover';setTimeout(()=>{b.dataset.c='';b.textContent='Remover convidado';},4000);return;}
+  try{await rpc('rsvp_admin_remover',{p_key:K,p_id:editId});fechar();toast('Convidado removido');carregar(true);}catch(_){toast('Não foi possível remover.');}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){fechar();$('m-lem').hidden=true;}});
+
+$('b-lem').addEventListener('click',()=>{
+  const ps=L.filter(g=>g.status==='pendente');
+  $('lem-list').innerHTML=ps.length?ps.map(g=>'<button type="button" class="b2" style="text-align:left" data-lem="'+g.id+'">'+WA+' '+esc(g.nome)+' <span class="sm">· '+esc(g.empresa)+(g.convite_enviado_em?'':' · convite ainda não enviado')+'</span></button>').join(''):'<p class="sm">Ninguém pendente. Todos já responderam.</p>';
+  $('m-lem').hidden=false;
+});
+$('ml-close').addEventListener('click',()=>{$('m-lem').hidden=true;carregar(true);});
+
+$('b-csv').addEventListener('click',()=>{
+  const H=['Nome','Cargo','Empresa','Razão social','CNPJ','Telefone','Resposta','Restrição alimentar','Respondido em','Convite enviado em','Abriu em','Lembrete em','Link do convite'];
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=L.map(g=>[g.nome,g.cargo,g.empresa,g.razao_social,g.cnpj,g.telefone,TAG[g.status][1],g.restricao,dt(g.respondido_em),dt(g.convite_enviado_em),dt(g.aberto_em),dt(g.lembrete_enviado_em),link(g)].map(q).join(';'));
+  const blob=new Blob(['\ufeff'+[H.map(q).join(';')].concat(rows).join('\r\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='convidados-evento-asserj.csv';document.body.appendChild(a);a.click();a.remove();
+});
+
+if(K){carregar(false).then(ok=>{if(K&&ok)entrar();});}else{$('v-login').hidden=false;}
+}
+</script>
+</body>
+</html>
